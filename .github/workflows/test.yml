@@ -1,4 +1,5 @@
 name: "units-test"
+
 on:
   pull_request:
   push:
@@ -11,18 +12,12 @@ on:
         type: string
         description: The URL of the Benchy server to report results to
 
-env:
-  NODE_VERSION: "18.x"
-
 jobs:
   # unit tests
   units:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v3
-        with:
-          node-version: ${{ env.NODE_VERSION }}
       - uses: pnpm/action-setup@v2
         with:
           run_install: true
@@ -33,18 +28,15 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v3
-        with:
-          node-version: ${{ env.NODE_VERSION }}
       - uses: pnpm/action-setup@v2
         with:
           run_install: true
       - uses: ./
         with:
-          track_file_size: dist/**
+          track_file_size: src/**
           server_url: ${{ inputs.server_url }}
         id: benchy
       - name: print the comment_markdown

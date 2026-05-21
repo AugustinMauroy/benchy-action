@@ -1,7 +1,7 @@
+import { styleText } from "node:util";
 import { table } from "table";
-import type { MetricPoint, TableData } from "./body-schema";
-import * as Chalk from "./chalk";
 import { Effect, Option } from "effect";
+import type { MetricPoint, TableData } from "./body-schema.ts";
 
 type TableRow = [
   key: string,
@@ -13,15 +13,14 @@ type TableRow = [
 
 export const build = (data: readonly TableData[]) =>
   Effect.gen(function* () {
-    const chalk = yield* Chalk.Chalk;
-    const stringifyMetric = getStringifyMetric(chalk);
+    const stringifyMetric = getStringifyMetric();
     const tableData: TableRow[] = [
-      ["", chalk.bold("change"), chalk.bold("current"), chalk.bold("diff"), ""],
+      ["", bold("change"), bold("current"), bold("diff"), ""],
     ];
     for (const tableItem of data) {
       const color = Option.match(tableItem.trend, {
-        onNone: () => chalk.reset,
-        onSome: (trend) => (trend.good ? chalk.green : chalk.red),
+        onNone: () => reset,
+        onSome: (trend) => (trend.good ? green : red),
       });
       tableData.push([
         color(tableItem.key),
@@ -41,10 +40,20 @@ export const build = (data: readonly TableData[]) =>
     return table(tableData);
   });
 
-const getStringifyMetric = (chalk: Chalk.Chalk) => (point: MetricPoint) => {
+const bold = (text: string) => styleText("bold", text);
+
+const green = (text: string) => styleText("green", text);
+
+const red = (text: string) => styleText("red", text);
+
+const reset = (text: string) => styleText([], text);
+
+const dim = (text: string) => styleText("dim", text);
+
+const getStringifyMetric = () => (point: MetricPoint) => {
   const units = Option.match(point.units, {
     onNone: () => "",
-    onSome: (units) => chalk.dim(units),
+    onSome: (units) => dim(units),
   });
   const upToThree = Math.round(point.value * 1000) / 1000;
   return `${upToThree}${units}`;

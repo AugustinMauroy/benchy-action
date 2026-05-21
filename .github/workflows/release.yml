@@ -10,13 +10,10 @@ concurrency: ${{ github.workflow }}-${{ github.ref }}
 jobs:
   release:
     name: Release
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v4
-      - uses: actions/setup-node@v3
-        with:
-          node-version: "22.x"
       - uses: pnpm/action-setup@v2
         with:
           run_install: true

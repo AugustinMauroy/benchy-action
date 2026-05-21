@@ -1,12 +1,11 @@
-import * as Config from "./config";
-import { Effect, Layer } from "effect";
-import * as GenericError from "./error";
-import { exhaustiveEffect } from "./util";
-import * as Chalk from "./chalk";
-import * as IdToken from "./id-token";
-import * as HttpClient from "./http-client";
 import { warning, setOutput } from "@actions/core";
-import * as Table from "./table";
+import * as Config from "./config.ts";
+import { Effect } from "effect";
+import * as GenericError from "./error.ts";
+import { exhaustiveEffect } from "./util.ts";
+import * as IdToken from "./id-token.ts";
+import * as HttpClient from "./http-client.ts";
+import * as Table from "./table.ts";
 
 const println = (str: string) => Effect.sync(() => console.log(str));
 
@@ -25,7 +24,7 @@ const main = Effect.gen(function* () {
   yield* println(table);
 });
 
-const runtime = Layer.mergeAll(Chalk.Chalk.Default, Config.ActionInput.Default);
+const runtime = Config.ActionInput.Default;
 
 main.pipe(
   Effect.catchTag("IdTokenError", (err) => IdToken.intoGenericError(err)),

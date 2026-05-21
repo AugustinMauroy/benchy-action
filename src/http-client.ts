@@ -1,11 +1,11 @@
 import { HttpClient, HttpClientResponse } from "@actions/http-client";
-import { Effect, ParseResult } from "effect";
-import * as IdToken from "./id-token";
-import { ActionInput, FileSchema } from "./config";
-import * as GenericError from "./error";
 import { debug } from "@actions/core";
+import { Effect, ParseResult } from "effect";
+import * as IdToken from "./id-token.ts";
+import { ActionInput, type FileSchema } from "./config.ts";
+import * as GenericError from "./error.ts";
 import { inspect } from "util";
-import { parseResponse } from "./body-schema";
+import { parseResponse } from "./body-schema.ts";
 
 /**
  * Create an HTTP client that is authenticated with the ID token.

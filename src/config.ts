@@ -1,3 +1,5 @@
+import fs from "node:fs/promises";
+import * as Path from "node:path";
 import {
   Config,
   Effect,
@@ -10,11 +12,9 @@ import {
   ParseResult,
   flow,
 } from "effect";
-import fs from "fs/promises";
 import * as Globber from "@actions/glob";
-import { GenericError } from "./error";
-import * as Path from "path";
-import { FileSchema, Metric } from "./file-schema";
+import { GenericError } from "./error.ts";
+import { FileSchema, Metric } from "./file-schema.ts";
 
 const metricsDataConfig = Config.string("INPUT_FILE").pipe(
   Config.map((path) => ({ _tag: "File" as const, path })),

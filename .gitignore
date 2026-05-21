@@ -1,4 +1,4 @@
-!dist
+!dist/file-schema.json
 node_modules
 *.log
 tmp

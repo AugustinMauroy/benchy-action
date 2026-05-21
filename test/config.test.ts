@@ -1,6 +1,6 @@
 import { expect, it, onTestFinished } from "@effect/vitest";
 import { ConfigProvider, Effect } from "effect";
-import { ActionInput } from "../src/config";
+import { ActionInput } from "../src/config.ts";
 
 it.effect("skips empty strings in server_url", () => {
   process.env.INPUT_SERVER_URL = "";

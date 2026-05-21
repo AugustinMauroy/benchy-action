@@ -1,8 +1,9 @@
-import { Data, Effect } from "effect";
-import * as Chalk from "./chalk";
-import dedent from "dedent";
-import { GenericError } from "./error";
+import { styleText } from "node:util";
 import { getIDToken } from "@actions/core";
+import { Data, Effect } from "effect";
+import dedent from "dedent";
+import { GenericError } from "./error.ts";
+
 
 export class IdTokenError extends Data.TaggedClass("IdTokenError")<{
   error: unknown;
@@ -10,8 +11,7 @@ export class IdTokenError extends Data.TaggedClass("IdTokenError")<{
 
 export const intoGenericError = (tokenError: IdTokenError) =>
   Effect.gen(function* () {
-    const chalk = yield* Chalk.Chalk;
-    const ID_TOKEN_COLORED = chalk.cyan("`id-token`");
+    const ID_TOKEN_COLORED = cyan("`id-token`");
     const message = dedent`
     Failed to read GitHub Actions ID token.
   
@@ -26,8 +26,8 @@ export const intoGenericError = (tokenError: IdTokenError) =>
      jobs:
        test:
          runs-on: ubuntu-latest
-    ${chalk.green(`+    permissions:`)}
-    ${chalk.green(`+      id-token: write`)}
+    ${green(`+    permissions:`)}
+    ${green(`+      id-token: write`)}
          steps:
            # ...
     \`\`\`
@@ -38,6 +38,10 @@ export const intoGenericError = (tokenError: IdTokenError) =>
       new GenericError({ message, error: tokenError.error }),
     );
   });
+
+const cyan = (text: string) => styleText("cyan", text);
+
+const green = (text: string) => styleText("green", text);
 
 export const read = Effect.tryPromise({
   try: () => getIDToken(),
